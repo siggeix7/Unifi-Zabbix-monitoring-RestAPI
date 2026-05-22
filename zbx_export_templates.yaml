@@ -457,6 +457,7 @@ zabbix_export:
             - uuid: 187a442b983e40da84c1510bea1f769d
               expression: 'last(/Template Net Ubiquiti UniFi UCG/unifi.rogueap.total)>{$UNIFI.ROGUEAP.MAX}'
               name: 'UniFi rogue/neighbor AP count above threshold'
+              status: DISABLED
               priority: WARNING
         - uuid: 611c5f58dd434825b58ab271af020d2d
           name: 'UniFi: Rogue APs flagged'
@@ -473,6 +474,7 @@ zabbix_export:
             - uuid: 9fe5f8e82a8f46db9e0644328c7431dc
               expression: 'last(/Template Net Ubiquiti UniFi UCG/unifi.rogueap.flagged)>{$UNIFI.ROGUEAP.FLAGGED.MAX}'
               name: 'UniFi flagged rogue AP count above threshold'
+              status: DISABLED
               priority: WARNING
         - uuid: 6060b7ac7fe240dc9e598521259b72bb
           name: 'UniFi: Switches total'
