@@ -35,6 +35,8 @@ zabbix_export:
           type: DEPENDENT
           key: unifi.api.available
           history: 30d
+          valuemap:
+            name: 'UniFi availability'
           preprocessing:
             - type: JSONPATH
               parameters:
@@ -58,11 +60,18 @@ zabbix_export:
                 - $.meta.ts
           master_item:
             key: unifi.ucg.raw
+          triggers:
+            - uuid: e60da15c71114d799d770200f61b84fd
+              expression: 'nodata(/Template Net Ubiquiti UniFi UCG/unifi.api.ts,{$UNIFI.NODATA})=1'
+              name: 'UniFi collector has no data'
+              priority: HIGH
         - uuid: 30d192b6cf054bb58ba8d6f42d8612ca
           name: 'UniFi: Network application update available'
           type: DEPENDENT
           key: unifi.controller.update_available
           history: 30d
+          valuemap:
+            name: 'UniFi boolean'
           preprocessing:
             - type: JSONPATH
               parameters:
@@ -79,6 +88,8 @@ zabbix_export:
           type: DEPENDENT
           key: unifi.controller.update_downloaded
           history: 30d
+          valuemap:
+            name: 'UniFi boolean'
           preprocessing:
             - type: JSONPATH
               parameters:
@@ -401,6 +412,8 @@ zabbix_export:
           type: DEPENDENT
           key: unifi.lan.status
           history: 30d
+          valuemap:
+            name: 'UniFi health status'
           preprocessing:
             - type: JSONPATH
               parameters:
@@ -650,17 +663,13 @@ zabbix_export:
               value: '{$UNIFI.URL}'
             - name: username
               value: '{$UNIFI.USER}'
-          triggers:
-            - uuid: e60da15c71114d799d770200f61b84fd
-              expression: 'nodata(/Template Net Ubiquiti UniFi UCG/unifi.ucg.raw,{$UNIFI.NODATA})=1'
-              name: 'UniFi collector has no data'
-              status: DISABLED
-              priority: HIGH
         - uuid: d657b0bcc19d47a9b14e2a2f1b064081
           name: 'UniFi: VPN status'
           type: DEPENDENT
           key: unifi.vpn.status
           history: 30d
+          valuemap:
+            name: 'UniFi health status'
           preprocessing:
             - type: JSONPATH
               parameters:
@@ -713,6 +722,8 @@ zabbix_export:
           type: DEPENDENT
           key: unifi.wan.status
           history: 30d
+          valuemap:
+            name: 'UniFi health status'
           preprocessing:
             - type: JSONPATH
               parameters:
@@ -755,6 +766,8 @@ zabbix_export:
           type: DEPENDENT
           key: unifi.wlan.status
           history: 30d
+          valuemap:
+            name: 'UniFi health status'
           preprocessing:
             - type: JSONPATH
               parameters:
@@ -994,6 +1007,8 @@ zabbix_export:
               key: 'unifi.device.upgrade[{#UNIFI.MAC}]'
               history: 30d
               value_type: CHAR
+              valuemap:
+                name: 'UniFi boolean'
               preprocessing:
                 - type: JSONPATH
                   parameters:
@@ -1095,6 +1110,8 @@ zabbix_export:
               key: 'unifi.device.port.up[{#UNIFI.MAC},{#UNIFI.PORT}]'
               history: 30d
               value_type: CHAR
+              valuemap:
+                name: 'UniFi boolean'
               preprocessing:
                 - type: JSONPATH
                   parameters:
@@ -1106,11 +1123,14 @@ zabbix_export:
               type: DEPENDENT
               key: 'unifi.device.port.speed[{#UNIFI.MAC},{#UNIFI.PORT}]'
               history: 30d
-              units: Mbps
+              units: bps
               preprocessing:
                 - type: JSONPATH
                   parameters:
                     - '$.data.devices[?(@.mac=="{#UNIFI.MAC}")].port_table[?(@.port_idx=={#UNIFI.PORT})].speed.first()'
+                - type: MULTIPLIER
+                  parameters:
+                    - '1000000'
               master_item:
                 key: unifi.ucg.raw
             - uuid: a4cdd5f6eb8a4d78962c64c47960e473
@@ -1119,11 +1139,14 @@ zabbix_export:
               key: 'unifi.device.port.rx_rate[{#UNIFI.MAC},{#UNIFI.PORT}]'
               history: 30d
               value_type: FLOAT
-              units: Bps
+              units: bps
               preprocessing:
                 - type: JSONPATH
                   parameters:
                     - '$.data.devices[?(@.mac=="{#UNIFI.MAC}")].port_table[?(@.port_idx=={#UNIFI.PORT})]["rx_bytes-r"].first()'
+                - type: MULTIPLIER
+                  parameters:
+                    - '8'
               master_item:
                 key: unifi.ucg.raw
             - uuid: e3eae3db4851472a9bd82a89e8dbc6ed
@@ -1132,11 +1155,14 @@ zabbix_export:
               key: 'unifi.device.port.tx_rate[{#UNIFI.MAC},{#UNIFI.PORT}]'
               history: 30d
               value_type: FLOAT
-              units: Bps
+              units: bps
               preprocessing:
                 - type: JSONPATH
                   parameters:
                     - '$.data.devices[?(@.mac=="{#UNIFI.MAC}")].port_table[?(@.port_idx=={#UNIFI.PORT})]["tx_bytes-r"].first()'
+                - type: MULTIPLIER
+                  parameters:
+                    - '8'
               master_item:
                 key: unifi.ucg.raw
             - uuid: dd8c246d28a3478195579e1c2abb6e2b
@@ -1169,6 +1195,8 @@ zabbix_export:
               key: 'unifi.wlan.enabled[{#UNIFI.WLANID}]'
               history: 30d
               value_type: CHAR
+              valuemap:
+                name: 'UniFi boolean'
               preprocessing:
                 - type: JSONPATH
                   parameters:
@@ -1254,3 +1282,29 @@ zabbix_export:
         - macro: '{$UNIFI.WAN.LATENCY.WARN}'
           value: '80'
           description: 'WAN latency warning in ms.'
+      valuemaps:
+        - uuid: c4bf4600c72f4a9fb2d9d79c22958e40
+          name: 'UniFi availability'
+          mappings:
+            - value: '0'
+              newvalue: Unavailable
+            - value: '1'
+              newvalue: Available
+        - uuid: a7582a1f359b491e9030c8e4c6feff73
+          name: 'UniFi boolean'
+          mappings:
+            - value: '0'
+              newvalue: 'No'
+            - value: '1'
+              newvalue: 'Yes'
+            - value: 'false'
+              newvalue: 'No'
+            - value: 'true'
+              newvalue: 'Yes'
+        - uuid: 2c8014d9790a43dd99506be1b3f668b3
+          name: 'UniFi health status'
+          mappings:
+            - value: '0'
+              newvalue: Not OK
+            - value: '1'
+              newvalue: OK

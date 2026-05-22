@@ -36,11 +36,12 @@ The template collects UniFi Network data from the console API and exposes metric
 - WAN latency, drops, and throughput
 - UniFi alarms, events, rogue APs, flagged rogue APs, firewall rules, port forwards, and WLAN count
 - Network, static route, user group, and enabled port-forward counts
-- Device port link state, speed, RX/TX rate, and PoE power through discovery
+- Device port link state, speed, RX/TX rate, and PoE power through discovery; speed values are normalized to `bps` for Zabbix unit scaling
 - Access point radio channel, utilization, noise, and TX power through discovery
 - Access point client load, satisfaction, RX bytes, and TX bytes through discovery
 - Device CPU, memory, IP, state, uptime, firmware, and upgrade status through discovery
 - WLAN enabled state and security through discovery
+- Value maps for availability, health status, and boolean items
 
 ## Requirements
 
@@ -122,8 +123,9 @@ The template includes triggers for common operational issues, including:
 - High AP client load or low AP satisfaction
 - High AP radio channel utilization
 - Firmware upgrade available
+- Collector no-data detected through `UniFi: API last collection timestamp`
 
-The no-data trigger for `unifi.ucg.raw` is included but disabled by default.
+The master raw item keeps history disabled; no-data detection is attached to `unifi.api.ts`, which keeps history.
 
 ## Troubleshooting
 
