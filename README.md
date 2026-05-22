@@ -20,19 +20,23 @@ Template details:
 | Template name | `Template Net Ubiquiti UniFi UCG` |
 | Group | `Templates/Network devices` |
 | Vendor | `SiggeiX7` |
-| Template version | `7.0.0` |
+| Template version | `7.1.0` |
 
 ## What It Monitors
 
 The template collects UniFi Network data from the console API and exposes metrics for:
 
 - API availability and collector status
+- UniFi Network application version, console version, uptime, update status, and unsupported device count
 - Gateway CPU, memory, uptime, firmware, name, and WAN IP
 - Device, gateway, access point, and switch totals and online/offline state
-- Client totals split by WiFi, wired, and guest clients
+- Client totals split by WiFi, wired, guest, and IoT clients
+- WiFi client average signal, satisfaction, and TX retry percentage
 - WAN, LAN, WLAN, and VPN health status
 - WAN latency, drops, and throughput
-- UniFi alarms, events, rogue APs, firewall rules, port forwards, and WLAN count
+- UniFi alarms, events, rogue APs, flagged rogue APs, firewall rules, port forwards, and WLAN count
+- Network, static route, user group, and enabled port-forward counts
+- Device port link state, speed, RX/TX rate, and PoE power through discovery
 - Access point radio channel, utilization, noise, and TX power through discovery
 - Access point client load, satisfaction, RX bytes, and TX bytes through discovery
 - Device CPU, memory, IP, state, uptime, firmware, and upgrade status through discovery
@@ -79,6 +83,8 @@ Optional tuning macros:
 | `{$UNIFI.WAN.LATENCY.WARN}` | `80` | WAN latency warning threshold in ms |
 | `{$UNIFI.ALARMS.MAX}` | `0` | Allowed open alarms |
 | `{$UNIFI.ROGUEAP.MAX}` | `0` | Allowed rogue / neighbor AP count |
+| `{$UNIFI.ROGUEAP.FLAGGED.MAX}` | `0` | Allowed APs explicitly flagged as rogue |
+| `{$UNIFI.UNSUPPORTED.MAX}` | `0` | Allowed unsupported UniFi devices |
 | `{$UNIFI.AP.CLIENTS.MAX}` | `80` | Warning client count per AP |
 | `{$UNIFI.AP.SAT.MIN}` | `70` | Minimum AP satisfaction percentage |
 | `{$UNIFI.RADIO.CU.WARN}` | `80` | Radio channel utilization warning threshold |
@@ -110,6 +116,9 @@ The template includes triggers for common operational issues, including:
 - High gateway or device CPU and memory
 - High WAN latency or degraded WAN health
 - Rogue / neighbor AP count above threshold
+- Flagged rogue AP count above threshold
+- Unsupported UniFi devices detected
+- UniFi Network application update available
 - High AP client load or low AP satisfaction
 - High AP radio channel utilization
 - Firmware upgrade available

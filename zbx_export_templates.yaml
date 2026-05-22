@@ -1,5 +1,5 @@
 zabbix_export:
-  version: '7.4'
+  version: '7.0'
   template_groups:
     - uuid: 1b56417b720f44429a28010559a997ae
       name: 'Templates/Network devices'
@@ -10,7 +10,7 @@ zabbix_export:
       description: 'Enterprise-style UniFi UCG-Fiber and UniFi Network monitoring using Zabbix built-in JavaScript Script item only'
       vendor:
         name: SiggeiX7
-        version: 7.0.0
+        version: 1.1.0
       groups:
         - name: 'Templates/Network devices'
       items:
@@ -58,6 +58,85 @@ zabbix_export:
                 - $.meta.ts
           master_item:
             key: unifi.ucg.raw
+        - uuid: 30d192b6cf054bb58ba8d6f42d8612ca
+          name: 'UniFi: Network application update available'
+          type: DEPENDENT
+          key: unifi.controller.update_available
+          history: 30d
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.controller_update_available
+          master_item:
+            key: unifi.ucg.raw
+          triggers:
+            - uuid: ef0d39474d0c4570b2a5ebebd5e7a098
+              expression: 'last(/Template Net Ubiquiti UniFi UCG/unifi.controller.update_available)=1'
+              name: 'UniFi Network application update is available'
+              priority: INFO
+        - uuid: 2d25b5c5edf64ada8b6c7e099214d195
+          name: 'UniFi: Network application update downloaded'
+          type: DEPENDENT
+          key: unifi.controller.update_downloaded
+          history: 30d
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.controller_update_downloaded
+          master_item:
+            key: unifi.ucg.raw
+        - uuid: 638718b917aa469f8fbb4036e3f6f7c7
+          name: 'UniFi: Network application uptime'
+          type: DEPENDENT
+          key: unifi.controller.uptime
+          history: 30d
+          units: s
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.controller_uptime
+          master_item:
+            key: unifi.ucg.raw
+        - uuid: 0e9fbc1660aa45519c4f507228f1af2e
+          name: 'UniFi: Network application version'
+          type: DEPENDENT
+          key: unifi.controller.version
+          history: 30d
+          value_type: CHAR
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.controller_version
+          master_item:
+            key: unifi.ucg.raw
+        - uuid: 349398446750474fbeebac9d8ffe0a82
+          name: 'UniFi: Console version'
+          type: DEPENDENT
+          key: unifi.console.version
+          history: 30d
+          value_type: CHAR
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.console_version
+          master_item:
+            key: unifi.ucg.raw
+        - uuid: 668c633f21de4b07b65cb7f13bf39482
+          name: 'UniFi: Unsupported devices'
+          type: DEPENDENT
+          key: unifi.unsupported_devices
+          history: 30d
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.unsupported_devices
+          master_item:
+            key: unifi.ucg.raw
+          triggers:
+            - uuid: 7d6b8d28e84340d0bbf860b05c3a6e4c
+              expression: 'last(/Template Net Ubiquiti UniFi UCG/unifi.unsupported_devices)>{$UNIFI.UNSUPPORTED.MAX}'
+              name: 'UniFi has unsupported devices'
+              priority: WARNING
         - uuid: 042c080438df40c581b291e1f08448df
           name: 'UniFi: APs online'
           type: DEPENDENT
@@ -122,6 +201,56 @@ zabbix_export:
             - type: JSONPATH
               parameters:
                 - $.summary.clients_wired
+          master_item:
+            key: unifi.ucg.raw
+        - uuid: e145638e98e54d72b38ff4c9fe1d29ca
+          name: 'UniFi: IoT clients'
+          type: DEPENDENT
+          key: unifi.clients.iot
+          history: 30d
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.clients_iot
+          master_item:
+            key: unifi.ucg.raw
+        - uuid: 90818a723cb04300aa19962b430f4f96
+          name: 'UniFi: WiFi clients average signal'
+          type: DEPENDENT
+          key: unifi.clients.wifi.signal.avg
+          history: 30d
+          value_type: FLOAT
+          units: dBm
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.clients_wifi_signal_avg
+          master_item:
+            key: unifi.ucg.raw
+        - uuid: 20185d5462fe4f33842cb939694dfe28
+          name: 'UniFi: WiFi clients average satisfaction'
+          type: DEPENDENT
+          key: unifi.clients.wifi.satisfaction.avg
+          history: 30d
+          value_type: FLOAT
+          units: '%'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.clients_wifi_satisfaction_avg
+          master_item:
+            key: unifi.ucg.raw
+        - uuid: a5168065275541e3beba86af70a519d7
+          name: 'UniFi: WiFi clients average TX retries'
+          type: DEPENDENT
+          key: unifi.clients.wifi.tx_retry.avg
+          history: 30d
+          value_type: FLOAT
+          units: '%'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.clients_wifi_tx_retry_avg
           master_item:
             key: unifi.ucg.raw
         - uuid: d34868945aba4351b64ab196c6692c33
@@ -289,6 +418,17 @@ zabbix_export:
                 - $.summary.portforward_total
           master_item:
             key: unifi.ucg.raw
+        - uuid: cdcd312472b14cafb2c95166cf89917e
+          name: 'UniFi: Port forwards enabled'
+          type: DEPENDENT
+          key: unifi.portforward.enabled
+          history: 30d
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.portforward_enabled
+          master_item:
+            key: unifi.ucg.raw
         - uuid: ff173a4127784dfa89a02babd14a3d36
           name: 'UniFi: Rogue APs detected'
           type: DEPENDENT
@@ -305,6 +445,22 @@ zabbix_export:
               expression: 'last(/Template Net Ubiquiti UniFi UCG/unifi.rogueap.total)>{$UNIFI.ROGUEAP.MAX}'
               name: 'UniFi rogue/neighbor AP count above threshold'
               priority: WARNING
+        - uuid: 611c5f58dd434825b58ab271af020d2d
+          name: 'UniFi: Rogue APs flagged'
+          type: DEPENDENT
+          key: unifi.rogueap.flagged
+          history: 30d
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.rogue_ap_flagged
+          master_item:
+            key: unifi.ucg.raw
+          triggers:
+            - uuid: 9fe5f8e82a8f46db9e0644328c7431dc
+              expression: 'last(/Template Net Ubiquiti UniFi UCG/unifi.rogueap.flagged)>{$UNIFI.ROGUEAP.FLAGGED.MAX}'
+              name: 'UniFi flagged rogue AP count above threshold'
+              priority: WARNING
         - uuid: 6060b7ac7fe240dc9e598521259b72bb
           name: 'UniFi: Switches total'
           type: DEPENDENT
@@ -314,6 +470,94 @@ zabbix_export:
             - type: JSONPATH
               parameters:
                 - $.summary.switches_total
+          master_item:
+            key: unifi.ucg.raw
+        - uuid: 2842cc30fe9e400dbafae5469b2fabd2
+          name: 'UniFi: Networks total'
+          type: DEPENDENT
+          key: unifi.networks.total
+          history: 30d
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.networks_total
+          master_item:
+            key: unifi.ucg.raw
+        - uuid: 7451af03f6884414afa9d545e0a19e0a
+          name: 'UniFi: Networks enabled'
+          type: DEPENDENT
+          key: unifi.networks.enabled
+          history: 30d
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.networks_enabled
+          master_item:
+            key: unifi.ucg.raw
+        - uuid: c0455b3e0f2b423c88d9e56f308b158b
+          name: 'UniFi: WAN networks'
+          type: DEPENDENT
+          key: unifi.networks.wan
+          history: 30d
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.networks_wan
+          master_item:
+            key: unifi.ucg.raw
+        - uuid: 7e1a7268c00f45e5bd1a85e03a9c09f8
+          name: 'UniFi: LAN networks'
+          type: DEPENDENT
+          key: unifi.networks.lan
+          history: 30d
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.networks_lan
+          master_item:
+            key: unifi.ucg.raw
+        - uuid: cd14470fd9874abfb3d3b30f7f42a486
+          name: 'UniFi: Guest networks'
+          type: DEPENDENT
+          key: unifi.networks.guest
+          history: 30d
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.networks_guest
+          master_item:
+            key: unifi.ucg.raw
+        - uuid: 79c6488b007a4ff7b5110eb4799fe8b4
+          name: 'UniFi: Static routes total'
+          type: DEPENDENT
+          key: unifi.static_routes.total
+          history: 30d
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.static_routes_total
+          master_item:
+            key: unifi.ucg.raw
+        - uuid: 6a05212592524e87993a4833796d4df4
+          name: 'UniFi: Static routes enabled'
+          type: DEPENDENT
+          key: unifi.static_routes.enabled
+          history: 30d
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.static_routes_enabled
+          master_item:
+            key: unifi.ucg.raw
+        - uuid: 44edf61854684b3cabfb4ce67521f826
+          name: 'UniFi: User groups total'
+          type: DEPENDENT
+          key: unifi.usergroups.total
+          history: 30d
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.usergroups_total
           master_item:
             key: unifi.ucg.raw
         - uuid: b24174bb9ffb4360b7829047f2aa951b
@@ -336,7 +580,8 @@ zabbix_export:
             function arr(x){ return x && x.data && x.data.length!==undefined ? x.data : (x && x.data ? [x.data] : []); }
             function n(v,d){ v=Number(v); return isNaN(v)?(d||0):v; }
             function s(v){ return v===undefined || v===null ? '' : String(v); }
-            function bool(v){ return v===true || v===1 || v==='1' || v==='true'; }
+            function bool(v){ var t=s(v).toLowerCase(); return v===true || v===1 || t==='1' || t==='true' || t==='yes' || t==='enabled'; }
+            function healthStatus(v){ var t=s(v).toLowerCase(); if(t==='ok'||t==='online'||t==='up'||t==='true') return 1; if(t==='down'||t==='fail'||t==='failed'||t==='error'||t==='critical'||t==='unknown') return 0; return n(v,0); }
             function firstDefined(o, names, def){ for(var i=0;i<names.length;i++){ if(o && o[names[i]]!==undefined && o[names[i]]!==null) return o[names[i]]; } return def; }
             function reqJson(req, url){
               var res=req.get(url), st=req.getStatus();
@@ -360,28 +605,35 @@ zabbix_export:
                var eps={
                 health:pfx+'stat/health', sysinfo:pfx+'stat/sysinfo', devices:pfx+'stat/device', clients:pfx+'stat/sta',
                 alarms:pfx+'stat/alarm', wlanconf:pfx+'rest/wlanconf', rogueap:pfx+'stat/rogueap', sites:root+'self/sites',
-                dpi:pfx+'stat/dpi', usergroups:pfx+'rest/usergroup', portforward:pfx+'rest/portforward', firewallrule:pfx+'rest/firewallrule',
-                vpn:pfx+'stat/vpn', events:pfx+'stat/event'
+                 dpi:pfx+'stat/dpi', usergroups:pfx+'rest/usergroup', portforward:pfx+'rest/portforward', firewallrule:pfx+'rest/firewallrule',
+                 vpn:pfx+'stat/vpn', events:pfx+'stat/event', networkconf:pfx+'rest/networkconf', routing:pfx+'rest/routing'
               };
-              var out={meta:{ok:1,status:st,site:site,ts:now(),base:base},data:{},summary:{api_available:1},lld:{devices:[],gateways:[],aps:[],radios:[],wlans:[],clients:[],vpn:[]}};
-              var names=['health','sysinfo','devices','clients','alarms','wlanconf','rogueap','sites','dpi','usergroups','portforward','firewallrule','vpn','events'];
+              var out={meta:{ok:1,status:st,site:site,ts:now(),base:base},data:{},summary:{api_available:1},lld:{devices:[],gateways:[],aps:[],radios:[],wlans:[],clients:[],vpn:[],ports:[]}};
+              var names=['health','sysinfo','devices','clients','alarms','wlanconf','rogueap','sites','dpi','usergroups','portforward','firewallrule','vpn','events','networkconf','routing'];
               for(var i=0;i<names.length;i++){ var k=names[i]; try{ var j=reqJson(req,eps[k]); out.data[k]=arr(j); out.meta[k+'_ok']=1; }catch(e){ out.data[k]=[]; out.meta[k+'_ok']=0; out.meta[k+'_error']=String(e); } }
-              var devs=out.data.devices||[],  clients=out.data.clients||[], alarms=out.data.alarms||[], wlans=out.data.wlanconf||[], health=out.data.health||[];
-              var sum={api_available:1,devices_total:devs.length,devices_online:0,devices_offline:0,gateways_total:0,gateways_online:0,aps_total:0,aps_online:0,switches_total:0,switches_online:0,clients_total:clients.length,clients_wifi:0,clients_wired:0,clients_guest:0,alarms_total:alarms.length,wlan_total:wlans.length,rogue_ap_total:(out.data.rogueap||[]).length,events_total:(out.data.events||[]).length,portforward_total:(out.data.portforward||[]).length,firewall_rules_total:(out.data.firewallrule||[]).length,vpn_total:(out.data.vpn||[]).length,wan_status:0,lan_status:0,wlan_status:0,vpn_status:0,wan_latency:0,wan_uptime:0,wan_drops:0,wan_xput_up:0,wan_xput_down:0,wan_ip:'',gateway_cpu:0,gateway_mem:0,gateway_uptime:0,gateway_version:'',gateway_name:''};
-              for(var h=0;h<health.length;h++){ var sub=s(health[h].subsystem).toLowerCase(); var stat=n(health[h].status,0); if(sub==='wan'){sum.wan_status=stat;  sum.wan_latency=n(firstDefined(health[h],['latency','gw_latency','xput_up'],0)); sum.wan_uptime=n(firstDefined(health[h],['uptime','wan_uptime'],0)); sum.wan_drops=n(firstDefined(health[h],['drops','drop'],0)); sum.wan_xput_up=n(firstDefined(health[h],['xput_up','tx_bytes-r'],0)); sum.wan_xput_down=n(firstDefined(health[h],['xput_down','rx_bytes-r'],0)); sum.wan_ip=s(firstDefined(health[h],['ip','wan_ip','gw_ip'],'')); }
-                if(sub==='lan') sum.lan_status=stat; if(sub==='wlan') sum.wlan_status=stat; if(sub==='vpn') sum.vpn_status=stat; }
+              var devs=out.data.devices||[],  clients=out.data.clients||[], alarms=out.data.alarms||[], wlans=out.data.wlanconf||[], health=out.data.health||[], networkconf=out.data.networkconf||[], routing=out.data.routing||[], sysinfo=(out.data.sysinfo&&out.data.sysinfo.length)?out.data.sysinfo[0]:{};
+              var sum={api_available:1,devices_total:devs.length,devices_online:0,devices_offline:0,gateways_total:0,gateways_online:0,aps_total:0,aps_online:0,switches_total:0,switches_online:0,clients_total:clients.length,clients_wifi:0,clients_wired:0,clients_guest:0,clients_iot:0,clients_wifi_signal_avg:0,clients_wifi_satisfaction_avg:0,clients_wifi_tx_retry_avg:0,alarms_total:alarms.length,wlan_total:wlans.length,rogue_ap_total:(out.data.rogueap||[]).length,rogue_ap_flagged:0,events_total:(out.data.events||[]).length,portforward_total:(out.data.portforward||[]).length,portforward_enabled:0,firewall_rules_total:(out.data.firewallrule||[]).length,vpn_total:(out.data.vpn||[]).length,networks_total:networkconf.length,networks_enabled:0,networks_wan:0,networks_lan:0,networks_guest:0,static_routes_total:routing.length,static_routes_enabled:0,usergroups_total:(out.data.usergroups||[]).length,wan_status:0,lan_status:0,wlan_status:0,vpn_status:0,wan_latency:0,wan_uptime:0,wan_drops:0,wan_xput_up:0,wan_xput_down:0,wan_ip:'',gateway_cpu:0,gateway_mem:0,gateway_uptime:0,gateway_version:'',gateway_name:'',controller_version:s(sysinfo.version),console_version:s(firstDefined(sysinfo,['console_display_version','udm_version'],'')),controller_uptime:n(sysinfo.uptime,0),controller_update_available:bool(sysinfo.update_available)?1:0,controller_update_downloaded:bool(sysinfo.update_downloaded)?1:0,unsupported_devices:n(sysinfo.unsupported_device_count,0)};
+              for(var h=0;h<health.length;h++){ var sub=s(health[h].subsystem).toLowerCase(); var stat=healthStatus(health[h].status); if(sub==='wan'){sum.wan_status=stat;  sum.wan_latency=n(firstDefined(health[h],['latency','gw_latency','xput_up'],0)); sum.wan_uptime=n(firstDefined(health[h],['uptime','wan_uptime'],0)); sum.wan_drops=n(firstDefined(health[h],['drops','drop'],0)); sum.wan_xput_up=n(firstDefined(health[h],['xput_up','tx_bytes-r'],0)); sum.wan_xput_down=n(firstDefined(health[h],['xput_down','rx_bytes-r'],0)); sum.wan_ip=s(firstDefined(health[h],['ip','wan_ip','gw_ip'],'')); }
+                if(sub==='lan'){ sum.lan_status=stat; sum.clients_iot+=n(health[h].num_iot,0); } if(sub==='wlan'){ sum.wlan_status=stat; sum.clients_iot+=n(health[h].num_iot,0); } if(sub==='vpn') sum.vpn_status=stat; }
               for(var d=0;d<devs.length;d++){
                 var x=devs[d], mac=s(x.mac); if(!mac) continue; var type=s(x.type).toLowerCase(), state=n(x.state,0), nm=s(x.name||x.hostname||x.model||mac);
                 var cpu=n(firstDefined(x,['system-stats.cpu','cpu','cpu_usage'],0)); if(x['system-stats']) cpu=n(x['system-stats'].cpu,cpu);
                 var mem=n(firstDefined(x,['system-stats.mem','mem','mem_usage'],0)); if(x['system-stats']) mem=n(x['system-stats'].mem,mem);
-                 var common={'{#UNIFI.MAC}':mac,'{#UNIFI.NAME}':nm,'{#UNIFI.MODEL}':s(x.model||x.board_rev||''),'{#UNIFI.TYPE}':type,'{#UNIFI.IP}':s(x.ip||x.x_inform_host||'')};
+                var common={'{#UNIFI.MAC}':mac,'{#UNIFI.NAME}':nm,'{#UNIFI.MODEL}':s(x.model||x.board_rev||''),'{#UNIFI.TYPE}':type,'{#UNIFI.IP}':s(x.ip||x.x_inform_host||'')};
                 out.lld.devices.push(common); if(state===1) sum.devices_online++; else sum.devices_offline++;
+                var ports=x.port_table||[]; for(var p=0;p<ports.length;p++){ var pp=ports[p]; if(pp.port_idx===undefined||pp.port_idx===null) continue; out.lld.ports.push({'{#UNIFI.MAC}':mac,'{#UNIFI.NAME}':nm,'{#UNIFI.PORT}':s(pp.port_idx),'{#UNIFI.PORTNAME}':s(pp.name||pp.ifname||pp.port_idx),'{#UNIFI.IFNAME}':s(pp.ifname||''),'{#UNIFI.PORTTYPE}':s(pp.type||'')}); }
                 if(type==='ugw'||type==='uxg'||type==='udm'||type==='ucg'){sum.gateways_total++; if(state===1)sum.gateways_online++; sum.gateway_cpu=cpu; sum.gateway_mem=mem; sum.gateway_uptime=n(x.uptime,0); sum.gateway_version=s(x.version); sum.gateway_name=nm; out.lld.gateways.push(common);}
                 if(type==='uap'){sum.aps_total++; if(state===1)sum.aps_online++; out.lld.aps.push(common); var radios=x.radio_table||x.radio||[]; if(!x.radio_table) x.radio_table=radios; for(var r=0;r<radios.length;r++){ var rr=radios[r]; if(rr.radio===undefined||rr.radio===null||rr.radio==='') rr.radio=s(rr.name||rr.phy||r); rr.channel=n(rr.channel,0); rr.tx_power=n(rr.tx_power,0); rr.cu_total=n(rr.cu_total,0); rr.noise=n(rr.noise,0); out.lld.radios.push({'{#UNIFI.MAC}':mac,'{#UNIFI.NAME}':nm,'{#UNIFI.RADIO}':s(rr.radio),'{#UNIFI.BAND}':s(rr.name||rr.radio||rr.phy||r)}); }}
                 if(type==='usw'){sum.switches_total++; if(state===1)sum.switches_online++;}
               }
               for(var w=0;w<wlans.length;w++){ var ww=wlans[w]; out.lld.wlans.push({'{#UNIFI.WLANID}':s(ww._id||ww.id||ww.name),'{#UNIFI.SSID}':s(ww.name||ww.x_passphrase||'ssid'),'{#UNIFI.ENABLED}':s(ww.enabled)}); }
-              for(var c=0;c<clients.length;c++){ var cc=clients[c]; var cmac=s(cc.mac); if(!cmac) continue; if(cc.is_wired) sum.clients_wired++; else sum.clients_wifi++; if(bool(cc.is_guest)) sum.clients_guest++; out.lld.clients.push({'{#UNIFI.CLIENTMAC}':cmac,'{#UNIFI.CLIENTNAME}':s(cc.name||cc.hostname||cc.oui||cmac),'{#UNIFI.CLIENTIP}':s(cc.ip||''),'{#UNIFI.APMAC}':s(cc.ap_mac||cc.sw_mac||'')}); }
+              var rogue=out.data.rogueap||[]; for(var g=0;g<rogue.length;g++){ if(bool(rogue[g].is_rogue)) sum.rogue_ap_flagged++; }
+              var pfs=out.data.portforward||[]; for(var pf=0;pf<pfs.length;pf++){ if(bool(pfs[pf].enabled)) sum.portforward_enabled++; }
+              for(var nc=0;nc<networkconf.length;nc++){ var net=networkconf[nc], purpose=s(net.purpose).toLowerCase(); if(bool(net.enabled)) sum.networks_enabled++; if(purpose==='wan') sum.networks_wan++; else if(purpose==='guest') sum.networks_guest++; else sum.networks_lan++; }
+              for(var sr=0;sr<routing.length;sr++){ if(bool(routing[sr].enabled)) sum.static_routes_enabled++; }
+              var wifiSigSum=0,wifiSigCount=0,wifiSatSum=0,wifiSatCount=0,wifiRetrySum=0,wifiRetryCount=0;
+              for(var c=0;c<clients.length;c++){ var cc=clients[c]; var cmac=s(cc.mac); if(!cmac) continue; var wired=bool(cc.is_wired); if(wired) sum.clients_wired++; else { sum.clients_wifi++; var sigRaw=cc.signal, sig=Number(sigRaw); if(sigRaw!==undefined&&sigRaw!==null&&!isNaN(sig)){ wifiSigSum+=sig; wifiSigCount++; } var satRaw=firstDefined(cc,['satisfaction','satisfaction_real'],undefined), sat=Number(satRaw); if(satRaw!==undefined&&satRaw!==null&&!isNaN(sat)){ wifiSatSum+=sat; wifiSatCount++; } var retryRaw=cc.wifi_tx_retries_percentage, retry=Number(retryRaw); if(retryRaw!==undefined&&retryRaw!==null&&!isNaN(retry)){ wifiRetrySum+=retry; wifiRetryCount++; } } if(bool(cc.is_guest)) sum.clients_guest++; out.lld.clients.push({'{#UNIFI.CLIENTMAC}':cmac,'{#UNIFI.CLIENTNAME}':s(cc.name||cc.hostname||cc.oui||cmac),'{#UNIFI.CLIENTIP}':s(cc.ip||''),'{#UNIFI.APMAC}':s(cc.ap_mac||cc.sw_mac||'')}); }
+              if(wifiSigCount>0) sum.clients_wifi_signal_avg=wifiSigSum/wifiSigCount; if(wifiSatCount>0) sum.clients_wifi_satisfaction_avg=wifiSatSum/wifiSatCount; if(wifiRetryCount>0) sum.clients_wifi_tx_retry_avg=wifiRetrySum/wifiRetryCount;
               var vpns=out.data.vpn||[]; for(var v=0;v<vpns.length;v++){ var vv=vpns[v]; out.lld.vpn.push({'{#UNIFI.VPNID}':s(vv._id||vv.id||vv.name||v),'{#UNIFI.VPNNAME}':s(vv.name||vv.display_name||vv._id||v)});  }
               out.summary=sum; return JSON.stringify(out);
             }catch(error){ Zabbix.log(3,'[UniFi UCG v2] '+error); return fail(error,0); }
@@ -832,6 +1084,80 @@ zabbix_export:
             - type: JSONPATH
               parameters:
                 - $.lld.gateways
+        - uuid: 3665ff1a5ec345bebbec8ad78252bb7b
+          name: 'UniFi device port discovery'
+          type: DEPENDENT
+          key: unifi.device.ports.discovery
+          item_prototypes:
+            - uuid: 7be82fc3bb60448c880254f3781519ae
+              name: 'Device {#UNIFI.NAME} port {#UNIFI.PORTNAME}: link state'
+              type: DEPENDENT
+              key: 'unifi.device.port.up[{#UNIFI.MAC},{#UNIFI.PORT}]'
+              history: 30d
+              value_type: CHAR
+              preprocessing:
+                - type: JSONPATH
+                  parameters:
+                    - '$.data.devices[?(@.mac=="{#UNIFI.MAC}")].port_table[?(@.port_idx=={#UNIFI.PORT})].up.first()'
+              master_item:
+                key: unifi.ucg.raw
+            - uuid: 990ca8e8d6d849fdae566cfe86ef1944
+              name: 'Device {#UNIFI.NAME} port {#UNIFI.PORTNAME}: speed'
+              type: DEPENDENT
+              key: 'unifi.device.port.speed[{#UNIFI.MAC},{#UNIFI.PORT}]'
+              history: 30d
+              units: Mbps
+              preprocessing:
+                - type: JSONPATH
+                  parameters:
+                    - '$.data.devices[?(@.mac=="{#UNIFI.MAC}")].port_table[?(@.port_idx=={#UNIFI.PORT})].speed.first()'
+              master_item:
+                key: unifi.ucg.raw
+            - uuid: a4cdd5f6eb8a4d78962c64c47960e473
+              name: 'Device {#UNIFI.NAME} port {#UNIFI.PORTNAME}: RX rate'
+              type: DEPENDENT
+              key: 'unifi.device.port.rx_rate[{#UNIFI.MAC},{#UNIFI.PORT}]'
+              history: 30d
+              value_type: FLOAT
+              units: Bps
+              preprocessing:
+                - type: JSONPATH
+                  parameters:
+                    - '$.data.devices[?(@.mac=="{#UNIFI.MAC}")].port_table[?(@.port_idx=={#UNIFI.PORT})]["rx_bytes-r"].first()'
+              master_item:
+                key: unifi.ucg.raw
+            - uuid: e3eae3db4851472a9bd82a89e8dbc6ed
+              name: 'Device {#UNIFI.NAME} port {#UNIFI.PORTNAME}: TX rate'
+              type: DEPENDENT
+              key: 'unifi.device.port.tx_rate[{#UNIFI.MAC},{#UNIFI.PORT}]'
+              history: 30d
+              value_type: FLOAT
+              units: Bps
+              preprocessing:
+                - type: JSONPATH
+                  parameters:
+                    - '$.data.devices[?(@.mac=="{#UNIFI.MAC}")].port_table[?(@.port_idx=={#UNIFI.PORT})]["tx_bytes-r"].first()'
+              master_item:
+                key: unifi.ucg.raw
+            - uuid: dd8c246d28a3478195579e1c2abb6e2b
+              name: 'Device {#UNIFI.NAME} port {#UNIFI.PORTNAME}: PoE power'
+              type: DEPENDENT
+              key: 'unifi.device.port.poe_power[{#UNIFI.MAC},{#UNIFI.PORT}]'
+              history: 30d
+              value_type: FLOAT
+              units: W
+              preprocessing:
+                - type: JSONPATH
+                  parameters:
+                    - '$.data.devices[?(@.mac=="{#UNIFI.MAC}")].port_table[?(@.port_idx=={#UNIFI.PORT})].poe_power.first()'
+              master_item:
+                key: unifi.ucg.raw
+          master_item:
+            key: unifi.ucg.raw
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.lld.ports
         - uuid: 0d8e8923c0a345e6ab907fd234f1c957
           name: 'UniFi WLAN discovery'
           type: DEPENDENT
@@ -907,6 +1233,9 @@ zabbix_export:
         - macro: '{$UNIFI.ROGUEAP.MAX}'
           value: '0'
           description: 'Allowed rogue/neighbor AP count.'
+        - macro: '{$UNIFI.ROGUEAP.FLAGGED.MAX}'
+          value: '0'
+          description: 'Allowed APs explicitly flagged as rogue.'
         - macro: '{$UNIFI.SITE}'
           value: default
           description: 'UniFi Network site name.'
@@ -916,6 +1245,9 @@ zabbix_export:
         - macro: '{$UNIFI.URL}'
           value: 'https://192.168.1.1'
           description: 'Base URL of UniFi OS console / UCG-Fiber.'
+        - macro: '{$UNIFI.UNSUPPORTED.MAX}'
+          value: '0'
+          description: 'Allowed unsupported UniFi devices.'
         - macro: '{$UNIFI.USER}'
           value: zabbix-readonly
           description: 'Read-only local UniFi OS user.'
