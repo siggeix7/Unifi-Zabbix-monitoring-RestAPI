@@ -1,0 +1,924 @@
+zabbix_export:
+  version: '7.4'
+  template_groups:
+    - uuid: 1b56417b720f44429a28010559a997ae
+      name: 'Templates/Network devices'
+  templates:
+    - uuid: e16c0baafc7c41e59e57841b0fddc378
+      template: 'Template Net Ubiquiti UniFi UCG'
+      name: 'Template Net Ubiquiti UniFi UCG'
+      description: 'Enterprise-style UniFi UCG-Fiber and UniFi Network monitoring using Zabbix built-in JavaScript Script item only'
+      vendor:
+        name: SiggeiX7
+        version: 7.0.0
+      groups:
+        - name: 'Templates/Network devices'
+      items:
+        - uuid: 36465abb4b3a47dcb00526ae271cf018
+          name: 'UniFi: Alarms open'
+          type: DEPENDENT
+          key: unifi.alarms.total
+          history: 30d
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.alarms_total
+          master_item:
+            key: unifi.ucg.raw
+          triggers:
+            - uuid: 21cde3d8596a4c97bd7b1d71a0f8687c
+              expression: 'last(/Template Net Ubiquiti UniFi UCG/unifi.alarms.total)>{$UNIFI.ALARMS.MAX}'
+              name: 'UniFi has open alarms'
+              priority: AVERAGE
+        - uuid: 53afbdfafea144e2982626a11f61f528
+          name: 'UniFi: API availability'
+          type: DEPENDENT
+          key: unifi.api.available
+          history: 30d
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.api_available
+          master_item:
+            key: unifi.ucg.raw
+          triggers:
+            - uuid: 278b653c8a7c44f99dd975fe8dc06e9b
+              expression: 'last(/Template Net Ubiquiti UniFi UCG/unifi.api.available)=0'
+              name: 'UniFi API is unavailable'
+              priority: DISASTER
+        - uuid: 1bac77478708410c8ea20b63b29dd965
+          name: 'UniFi: API last collection timestamp'
+          type: DEPENDENT
+          key: unifi.api.ts
+          history: 30d
+          units: unixtime
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.meta.ts
+          master_item:
+            key: unifi.ucg.raw
+        - uuid: 042c080438df40c581b291e1f08448df
+          name: 'UniFi: APs online'
+          type: DEPENDENT
+          key: unifi.aps.online
+          history: 30d
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.aps_online
+          master_item:
+            key: unifi.ucg.raw
+        - uuid: 400bf186af0345889b63643dc73921b6
+          name: 'UniFi: APs total'
+          type: DEPENDENT
+          key: unifi.aps.total
+          history: 30d
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.aps_total
+          master_item:
+            key: unifi.ucg.raw
+        - uuid: ba9102ee81de4d3fa6e68ff9e4fd4ece
+          name: 'UniFi: Guest clients'
+          type: DEPENDENT
+          key: unifi.clients.guest
+          history: 30d
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.clients_guest
+          master_item:
+            key: unifi.ucg.raw
+        - uuid: 6ff4a24eae364e289fad68fabe1a1cd3
+          name: 'UniFi: Clients total'
+          type: DEPENDENT
+          key: unifi.clients.total
+          history: 30d
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.clients_total
+          master_item:
+            key: unifi.ucg.raw
+        - uuid: 395cc0c8a93e4aa3b973cfa0a7b29446
+          name: 'UniFi: WiFi clients'
+          type: DEPENDENT
+          key: unifi.clients.wifi
+          history: 30d
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.clients_wifi
+          master_item:
+            key: unifi.ucg.raw
+        - uuid: 8b1f5b6d36b04ab8b0617f0ea949cff6
+          name: 'UniFi: Wired clients'
+          type: DEPENDENT
+          key: unifi.clients.wired
+          history: 30d
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.clients_wired
+          master_item:
+            key: unifi.ucg.raw
+        - uuid: d34868945aba4351b64ab196c6692c33
+          name: 'UniFi: Devices offline'
+          type: DEPENDENT
+          key: unifi.devices.offline
+          history: 30d
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.devices_offline
+          master_item:
+            key: unifi.ucg.raw
+          triggers:
+            - uuid: 850b288b0d0b4d9b87c7a86469a41f17
+              expression: 'last(/Template Net Ubiquiti UniFi UCG/unifi.devices.offline)>0'
+              name: 'One or more UniFi devices are offline'
+              priority: HIGH
+        - uuid: 07c61431a4e64b029ccd84a8c39334d8
+          name: 'UniFi: Devices online'
+          type: DEPENDENT
+          key: unifi.devices.online
+          history: 30d
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.devices_online
+          master_item:
+            key: unifi.ucg.raw
+        - uuid: 94f9e19b9bb545919ea142e798293a58
+          name: 'UniFi: Devices total'
+          type: DEPENDENT
+          key: unifi.devices.total
+          history: 30d
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.devices_total
+          master_item:
+            key: unifi.ucg.raw
+        - uuid: a6854ca4665849218a1a5e2cac54823a
+          name: 'UniFi: Events returned'
+          type: DEPENDENT
+          key: unifi.events.total
+          history: 30d
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.events_total
+          master_item:
+            key: unifi.ucg.raw
+        - uuid: f83e3e4d2f064b2a987adb3f149cfc8e
+          name: 'UniFi: Firewall rules'
+          type: DEPENDENT
+          key: unifi.firewall.rules.total
+          history: 30d
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.firewall_rules_total
+          master_item:
+            key: unifi.ucg.raw
+        - uuid: df3d8119a6d345af804eb5532d0b91df
+          name: 'UniFi: Gateway CPU'
+          type: DEPENDENT
+          key: unifi.gateway.cpu
+          history: 30d
+          value_type: FLOAT
+          units: '%'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.gateway_cpu
+          master_item:
+            key: unifi.ucg.raw
+          triggers:
+            - uuid: 227f2291bc4d43908a18b1d0e9bc08c5
+              expression: 'min(/Template Net Ubiquiti UniFi UCG/unifi.gateway.cpu,5m)>{$UNIFI.CPU.WARN}'
+              name: 'UniFi gateway high CPU'
+              priority: WARNING
+        - uuid: e14ba09cdfd1468c9ed39b57a93d531f
+          name: 'UniFi: Gateway memory'
+          type: DEPENDENT
+          key: unifi.gateway.mem
+          history: 30d
+          value_type: FLOAT
+          units: '%'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.gateway_mem
+          master_item:
+            key: unifi.ucg.raw
+          triggers:
+            - uuid: b8f593797dd1445ab446e20e9c31c20e
+              expression: 'min(/Template Net Ubiquiti UniFi UCG/unifi.gateway.mem,5m)>{$UNIFI.MEM.WARN}'
+              name: 'UniFi gateway high memory'
+              priority: WARNING
+        - uuid: 3a3c6ff200294255b45045a2a3fcf1c8
+          name: 'UniFi: Gateway name'
+          type: DEPENDENT
+          key: unifi.gateway.name
+          history: 30d
+          value_type: CHAR
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.gateway_name
+          master_item:
+            key: unifi.ucg.raw
+        - uuid: 4953b75ebb2b44cab76aa139dd10b320
+          name: 'UniFi: Gateway uptime'
+          type: DEPENDENT
+          key: unifi.gateway.uptime
+          history: 30d
+          units: s
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.gateway_uptime
+          master_item:
+            key: unifi.ucg.raw
+        - uuid: 0dd2934acd144e59bb6acb82dadf8b88
+          name: 'UniFi: Gateway firmware'
+          type: DEPENDENT
+          key: unifi.gateway.version
+          history: 30d
+          value_type: CHAR
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.gateway_version
+          master_item:
+            key: unifi.ucg.raw
+        - uuid: f7d6ecd2ec534a16b47243853bb722f1
+          name: 'UniFi: Gateways total'
+          type: DEPENDENT
+          key: unifi.gateways.total
+          history: 30d
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.gateways_total
+          master_item:
+            key: unifi.ucg.raw
+        - uuid: da1e907d991241f98f13a2c3a2d0f6c8
+          name: 'UniFi: LAN status'
+          type: DEPENDENT
+          key: unifi.lan.status
+          history: 30d
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.lan_status
+          master_item:
+            key: unifi.ucg.raw
+        - uuid: 0e0e100aec0e415d8f29ab0b744cdfd1
+          name: 'UniFi: Port forwards'
+          type: DEPENDENT
+          key: unifi.portforward.total
+          history: 30d
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.portforward_total
+          master_item:
+            key: unifi.ucg.raw
+        - uuid: ff173a4127784dfa89a02babd14a3d36
+          name: 'UniFi: Rogue APs detected'
+          type: DEPENDENT
+          key: unifi.rogueap.total
+          history: 30d
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.rogue_ap_total
+          master_item:
+            key: unifi.ucg.raw
+          triggers:
+            - uuid: 187a442b983e40da84c1510bea1f769d
+              expression: 'last(/Template Net Ubiquiti UniFi UCG/unifi.rogueap.total)>{$UNIFI.ROGUEAP.MAX}'
+              name: 'UniFi rogue/neighbor AP count above threshold'
+              priority: WARNING
+        - uuid: 6060b7ac7fe240dc9e598521259b72bb
+          name: 'UniFi: Switches total'
+          type: DEPENDENT
+          key: unifi.switches.total
+          history: 30d
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.switches_total
+          master_item:
+            key: unifi.ucg.raw
+        - uuid: b24174bb9ffb4360b7829047f2aa951b
+          name: 'UniFi: API collector raw'
+          type: SCRIPT
+          key: unifi.ucg.raw
+          delay: '{$UNIFI.INTERVAL}'
+          history: '0'
+          value_type: TEXT
+          params: |
+            var params = JSON.parse(value);
+            function now(){return Math.floor(Date.now()/1000);}
+            function normBase(u){
+              u=String(u||'');
+              while(u.length && u.charAt(u.length-1)=='/'){ u=u.substring(0,u.length-1); }
+              if(u.indexOf('http://')!==0 && u.indexOf('https://')!==0){ u='https://'+u; }
+              return u;
+            }
+            function fail(msg, code){ return JSON.stringify({meta:{ok:0,error:String(msg),status:code||0,ts:now()},summary:{api_available:0}}); }
+            function arr(x){ return x && x.data && x.data.length!==undefined ? x.data : (x && x.data ? [x.data] : []); }
+            function n(v,d){ v=Number(v); return isNaN(v)?(d||0):v; }
+            function s(v){ return v===undefined || v===null ? '' : String(v); }
+            function bool(v){ return v===true || v===1 || v==='1' || v==='true'; }
+            function firstDefined(o, names, def){ for(var i=0;i<names.length;i++){ if(o && o[names[i]]!==undefined && o[names[i]]!==null) return o[names[i]]; } return def; }
+            function reqJson(req, url){
+              var res=req.get(url), st=req.getStatus();
+               if(st<200||st>=300) throw 'HTTP '+st+' '+url+' '+String(res).substr(0,250);
+              try { return JSON.parse(res); } catch(e) { throw 'Invalid JSON '+url+' '+String(res).substr(0,250); }
+            }
+            try{
+              var base=normBase(params.url), site=params.site||'default';
+              var req=new HttpRequest();
+              if(params.proxy) req.setProxy(params.proxy);
+              req.addHeader('Content-Type: application/json'); req.addHeader('Accept: application/json');
+              var body=JSON.stringify({username:params.username,password:params.password,remember:false});
+              var login=req.post(base+'/api/auth/login', body), st=req.getStatus();
+              if(st<200||st>=300){
+                login=req.post(base+'/api/login', body); st=req.getStatus();
+                if(st<200||st>=300) throw 'Login failed HTTP '+st+': '+String(login).substr(0,250);
+              }
+              var hdr=req.getHeaders(); var csrf=hdr['x-csrf-token']||hdr['X-CSRF-Token']; if(csrf) req.addHeader('X-CSRF-Token: '+csrf);
+              var pfx=base+'/proxy/network/api/s/'+encodeURIComponent(site)+'/';
+              var root=base+'/proxy/network/api/';
+               var eps={
+                health:pfx+'stat/health', sysinfo:pfx+'stat/sysinfo', devices:pfx+'stat/device', clients:pfx+'stat/sta',
+                alarms:pfx+'stat/alarm', wlanconf:pfx+'rest/wlanconf', rogueap:pfx+'stat/rogueap', sites:root+'self/sites',
+                dpi:pfx+'stat/dpi', usergroups:pfx+'rest/usergroup', portforward:pfx+'rest/portforward', firewallrule:pfx+'rest/firewallrule',
+                vpn:pfx+'stat/vpn', events:pfx+'stat/event'
+              };
+              var out={meta:{ok:1,status:st,site:site,ts:now(),base:base},data:{},summary:{api_available:1},lld:{devices:[],gateways:[],aps:[],radios:[],wlans:[],clients:[],vpn:[]}};
+              var names=['health','sysinfo','devices','clients','alarms','wlanconf','rogueap','sites','dpi','usergroups','portforward','firewallrule','vpn','events'];
+              for(var i=0;i<names.length;i++){ var k=names[i]; try{ var j=reqJson(req,eps[k]); out.data[k]=arr(j); out.meta[k+'_ok']=1; }catch(e){ out.data[k]=[]; out.meta[k+'_ok']=0; out.meta[k+'_error']=String(e); } }
+              var devs=out.data.devices||[],  clients=out.data.clients||[], alarms=out.data.alarms||[], wlans=out.data.wlanconf||[], health=out.data.health||[];
+              var sum={api_available:1,devices_total:devs.length,devices_online:0,devices_offline:0,gateways_total:0,gateways_online:0,aps_total:0,aps_online:0,switches_total:0,switches_online:0,clients_total:clients.length,clients_wifi:0,clients_wired:0,clients_guest:0,alarms_total:alarms.length,wlan_total:wlans.length,rogue_ap_total:(out.data.rogueap||[]).length,events_total:(out.data.events||[]).length,portforward_total:(out.data.portforward||[]).length,firewall_rules_total:(out.data.firewallrule||[]).length,vpn_total:(out.data.vpn||[]).length,wan_status:0,lan_status:0,wlan_status:0,vpn_status:0,wan_latency:0,wan_uptime:0,wan_drops:0,wan_xput_up:0,wan_xput_down:0,wan_ip:'',gateway_cpu:0,gateway_mem:0,gateway_uptime:0,gateway_version:'',gateway_name:''};
+              for(var h=0;h<health.length;h++){ var sub=s(health[h].subsystem).toLowerCase(); var stat=n(health[h].status,0); if(sub==='wan'){sum.wan_status=stat;  sum.wan_latency=n(firstDefined(health[h],['latency','gw_latency','xput_up'],0)); sum.wan_uptime=n(firstDefined(health[h],['uptime','wan_uptime'],0)); sum.wan_drops=n(firstDefined(health[h],['drops','drop'],0)); sum.wan_xput_up=n(firstDefined(health[h],['xput_up','tx_bytes-r'],0)); sum.wan_xput_down=n(firstDefined(health[h],['xput_down','rx_bytes-r'],0)); sum.wan_ip=s(firstDefined(health[h],['ip','wan_ip','gw_ip'],'')); }
+                if(sub==='lan') sum.lan_status=stat; if(sub==='wlan') sum.wlan_status=stat; if(sub==='vpn') sum.vpn_status=stat; }
+              for(var d=0;d<devs.length;d++){
+                var x=devs[d], mac=s(x.mac); if(!mac) continue; var type=s(x.type).toLowerCase(), state=n(x.state,0), nm=s(x.name||x.hostname||x.model||mac);
+                var cpu=n(firstDefined(x,['system-stats.cpu','cpu','cpu_usage'],0)); if(x['system-stats']) cpu=n(x['system-stats'].cpu,cpu);
+                var mem=n(firstDefined(x,['system-stats.mem','mem','mem_usage'],0)); if(x['system-stats']) mem=n(x['system-stats'].mem,mem);
+                 var common={'{#UNIFI.MAC}':mac,'{#UNIFI.NAME}':nm,'{#UNIFI.MODEL}':s(x.model||x.board_rev||''),'{#UNIFI.TYPE}':type,'{#UNIFI.IP}':s(x.ip||x.x_inform_host||'')};
+                out.lld.devices.push(common); if(state===1) sum.devices_online++; else sum.devices_offline++;
+                if(type==='ugw'||type==='uxg'||type==='udm'||type==='ucg'){sum.gateways_total++; if(state===1)sum.gateways_online++; sum.gateway_cpu=cpu; sum.gateway_mem=mem; sum.gateway_uptime=n(x.uptime,0); sum.gateway_version=s(x.version); sum.gateway_name=nm; out.lld.gateways.push(common);}
+                if(type==='uap'){sum.aps_total++; if(state===1)sum.aps_online++; out.lld.aps.push(common); var radios=x.radio_table||x.radio||[]; if(!x.radio_table) x.radio_table=radios; for(var r=0;r<radios.length;r++){ var rr=radios[r]; if(rr.radio===undefined||rr.radio===null||rr.radio==='') rr.radio=s(rr.name||rr.phy||r); rr.channel=n(rr.channel,0); rr.tx_power=n(rr.tx_power,0); rr.cu_total=n(rr.cu_total,0); rr.noise=n(rr.noise,0); out.lld.radios.push({'{#UNIFI.MAC}':mac,'{#UNIFI.NAME}':nm,'{#UNIFI.RADIO}':s(rr.radio),'{#UNIFI.BAND}':s(rr.name||rr.radio||rr.phy||r)}); }}
+                if(type==='usw'){sum.switches_total++; if(state===1)sum.switches_online++;}
+              }
+              for(var w=0;w<wlans.length;w++){ var ww=wlans[w]; out.lld.wlans.push({'{#UNIFI.WLANID}':s(ww._id||ww.id||ww.name),'{#UNIFI.SSID}':s(ww.name||ww.x_passphrase||'ssid'),'{#UNIFI.ENABLED}':s(ww.enabled)}); }
+              for(var c=0;c<clients.length;c++){ var cc=clients[c]; var cmac=s(cc.mac); if(!cmac) continue; if(cc.is_wired) sum.clients_wired++; else sum.clients_wifi++; if(bool(cc.is_guest)) sum.clients_guest++; out.lld.clients.push({'{#UNIFI.CLIENTMAC}':cmac,'{#UNIFI.CLIENTNAME}':s(cc.name||cc.hostname||cc.oui||cmac),'{#UNIFI.CLIENTIP}':s(cc.ip||''),'{#UNIFI.APMAC}':s(cc.ap_mac||cc.sw_mac||'')}); }
+              var vpns=out.data.vpn||[]; for(var v=0;v<vpns.length;v++){ var vv=vpns[v]; out.lld.vpn.push({'{#UNIFI.VPNID}':s(vv._id||vv.id||vv.name||v),'{#UNIFI.VPNNAME}':s(vv.name||vv.display_name||vv._id||v)});  }
+              out.summary=sum; return JSON.stringify(out);
+            }catch(error){ Zabbix.log(3,'[UniFi UCG v2] '+error); return fail(error,0); }
+          description: 'Master JavaScript collector. Performs UniFi OS login, queries UniFi Network local API endpoints, normalizes metrics and emits one JSON payload for dependent items and LLD.'
+          timeout: '{$UNIFI.TIMEOUT}'
+          parameters:
+            - name: password
+              value: '{$UNIFI.PASSWORD}'
+            - name: proxy
+              value: '{$UNIFI.HTTP_PROXY}'
+            - name: site
+              value: '{$UNIFI.SITE}'
+            - name: url
+              value: '{$UNIFI.URL}'
+            - name: username
+              value: '{$UNIFI.USER}'
+          triggers:
+            - uuid: e60da15c71114d799d770200f61b84fd
+              expression: 'nodata(/Template Net Ubiquiti UniFi UCG/unifi.ucg.raw,{$UNIFI.NODATA})=1'
+              name: 'UniFi collector has no data'
+              status: DISABLED
+              priority: HIGH
+        - uuid: d657b0bcc19d47a9b14e2a2f1b064081
+          name: 'UniFi: VPN status'
+          type: DEPENDENT
+          key: unifi.vpn.status
+          history: 30d
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.vpn_status
+          master_item:
+            key: unifi.ucg.raw
+        - uuid: efdd3f7b2e1d471d9928f5b41ad15f22
+          name: 'UniFi: WAN drops'
+          type: DEPENDENT
+          key: unifi.wan.drops
+          history: 30d
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.wan_drops
+          master_item:
+            key: unifi.ucg.raw
+        - uuid: dd5f9b334bd34b85964981c991d2a2d5
+          name: 'UniFi: WAN IP'
+          type: DEPENDENT
+          key: unifi.wan.ip
+          history: 30d
+          value_type: CHAR
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.wan_ip
+          master_item:
+            key: unifi.ucg.raw
+        - uuid: d5d127afb5744994a6dab6badfe610b4
+          name: 'UniFi: WAN latency'
+          type: DEPENDENT
+          key: unifi.wan.latency
+          history: 30d
+          value_type: FLOAT
+          units: ms
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.wan_latency
+          master_item:
+            key: unifi.ucg.raw
+          triggers:
+            - uuid: 4ee0095d38ce4e8aaef58b4f43737b3c
+              expression: 'min(/Template Net Ubiquiti UniFi UCG/unifi.wan.latency,5m)>{$UNIFI.WAN.LATENCY.WARN}'
+              name: 'UniFi WAN latency is high'
+              priority: WARNING
+        - uuid: c534e778517e4c339287a8e8f42cc979
+          name: 'UniFi: WAN status'
+          type: DEPENDENT
+          key: unifi.wan.status
+          history: 30d
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.wan_status
+          master_item:
+            key: unifi.ucg.raw
+          triggers:
+            - uuid: dc6ec912371f4981b1dbda08a94a0409
+              expression: 'last(/Template Net Ubiquiti UniFi UCG/unifi.wan.status)<>1'
+              name: 'UniFi WAN health is degraded'
+              priority: HIGH
+        - uuid: f710c0e2b9454d1784f30c8c7500ee34
+          name: 'UniFi: WAN throughput download'
+          type: DEPENDENT
+          key: unifi.wan.xput_down
+          history: 30d
+          value_type: FLOAT
+          units: bps
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.wan_xput_down
+          master_item:
+            key: unifi.ucg.raw
+        - uuid: 851c3a375ccb417fa353d7295a5ce4e6
+          name: 'UniFi: WAN throughput upload'
+          type: DEPENDENT
+          key: unifi.wan.xput_up
+          history: 30d
+          value_type: FLOAT
+          units: bps
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.wan_xput_up
+          master_item:
+            key: unifi.ucg.raw
+        - uuid: d3ed0afd7fd24fa68fe76e4aa6517232
+          name: 'UniFi: WLAN status'
+          type: DEPENDENT
+          key: unifi.wlan.status
+          history: 30d
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.wlan_status
+          master_item:
+            key: unifi.ucg.raw
+        - uuid: ea5e0a1c93d9439bbccb1549a4a7d719
+          name: 'UniFi: WLANs configured'
+          type: DEPENDENT
+          key: unifi.wlans.total
+          history: 30d
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.summary.wlan_total
+          master_item:
+            key: unifi.ucg.raw
+      discovery_rules:
+        - uuid: 020452301de049aaa7dba6fbf09a300e
+          name: 'UniFi AP radio discovery'
+          type: DEPENDENT
+          key: unifi.ap.radios.discovery
+          item_prototypes:
+            - uuid: 1c8d3e596d9242489714ece73b5293c6
+              name: 'AP {#UNIFI.NAME} radio {#UNIFI.RADIO}: channel'
+              type: DEPENDENT
+              key: 'unifi.ap.radio.channel[{#UNIFI.MAC},{#UNIFI.RADIO}]'
+              history: 30d
+              preprocessing:
+                - type: JSONPATH
+                  parameters:
+                    - '$.data.devices[?(@.mac=="{#UNIFI.MAC}")].radio_table[?(@.radio=="{#UNIFI.RADIO}")].channel.first()'
+              master_item:
+                key: unifi.ucg.raw
+            - uuid: 96f9d210b32e4013bf1d598ccba15e10
+              name: 'AP {#UNIFI.NAME} radio {#UNIFI.RADIO}: utilization'
+              type: DEPENDENT
+              key: 'unifi.ap.radio.cu_total[{#UNIFI.MAC},{#UNIFI.RADIO}]'
+              history: 30d
+              value_type: FLOAT
+              units: '%'
+              preprocessing:
+                - type: JSONPATH
+                  parameters:
+                    - '$.data.devices[?(@.mac=="{#UNIFI.MAC}")].radio_table[?(@.radio=="{#UNIFI.RADIO}")].cu_total.first()'
+              master_item:
+                key: unifi.ucg.raw
+              trigger_prototypes:
+                - uuid: 9d9475407e4842119735e78fd642ff67
+                  expression: 'min(/Template Net Ubiquiti UniFi UCG/unifi.ap.radio.cu_total[{#UNIFI.MAC},{#UNIFI.RADIO}],10m)>{$UNIFI.RADIO.CU.WARN}'
+                  name: 'AP {#UNIFI.NAME} radio {#UNIFI.RADIO}: high channel utilization'
+                  priority: WARNING
+            - uuid: e5874b51e7af494aaf3bb4f230ca52a9
+              name: 'AP {#UNIFI.NAME} radio {#UNIFI.RADIO}: noise'
+              type: DEPENDENT
+              key: 'unifi.ap.radio.noise[{#UNIFI.MAC},{#UNIFI.RADIO}]'
+              history: 30d
+              value_type: FLOAT
+              units: dBm
+              preprocessing:
+                - type: JSONPATH
+                  parameters:
+                    - '$.data.devices[?(@.mac=="{#UNIFI.MAC}")].radio_table[?(@.radio=="{#UNIFI.RADIO}")].noise.first()'
+              master_item:
+                key: unifi.ucg.raw
+            - uuid: 3314a208d2f0412c9c6f78e1ddbc4167
+              name: 'AP {#UNIFI.NAME} radio {#UNIFI.RADIO}: TX power'
+              type: DEPENDENT
+              key: 'unifi.ap.radio.tx_power[{#UNIFI.MAC},{#UNIFI.RADIO}]'
+              history: 30d
+              preprocessing:
+                - type: JSONPATH
+                  parameters:
+                    - '$.data.devices[?(@.mac=="{#UNIFI.MAC}")].radio_table[?(@.radio=="{#UNIFI.RADIO}")].tx_power.first()'
+              master_item:
+                key: unifi.ucg.raw
+          master_item:
+            key: unifi.ucg.raw
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.lld.radios
+        - uuid: daebf3cf0fa54d5ba3734db70697ef8b
+          name: 'UniFi access point discovery'
+          type: DEPENDENT
+          key: unifi.aps.discovery
+          item_prototypes:
+            - uuid: 938f580fa6634493a336affa689cd079
+              name: 'AP {#UNIFI.NAME}: channel utilization'
+              type: DEPENDENT
+              key: 'unifi.ap.channel_utilization[{#UNIFI.MAC}]'
+              history: 30d
+              value_type: FLOAT
+              units: '%'
+              preprocessing:
+                - type: JSONPATH
+                  parameters:
+                    - '$.data.devices[?(@.mac=="{#UNIFI.MAC}")].radio_table[0].cu_total.first()'
+              master_item:
+                key: unifi.ucg.raw
+            - uuid: 06a3c3f1e63e437bafe3ebd46727f60a
+              name: 'AP {#UNIFI.NAME}: clients'
+              type: DEPENDENT
+              key: 'unifi.ap.clients[{#UNIFI.MAC}]'
+              history: 30d
+              preprocessing:
+                - type: JSONPATH
+                  parameters:
+                    - '$.data.devices[?(@.mac=="{#UNIFI.MAC}")].num_sta.first()'
+              master_item:
+                key: unifi.ucg.raw
+              trigger_prototypes:
+                - uuid: a4e1cdb6001d44b7ae4809e96f88b333
+                  expression: 'last(/Template Net Ubiquiti UniFi UCG/unifi.ap.clients[{#UNIFI.MAC}])>{$UNIFI.AP.CLIENTS.MAX}'
+                  name: 'AP {#UNIFI.NAME}: high client load'
+                  priority: WARNING
+            - uuid: 345860d5451c42099f61d5c13c6cb85b
+              name: 'AP {#UNIFI.NAME}: RX bytes'
+              type: DEPENDENT
+              key: 'unifi.ap.rx_bytes[{#UNIFI.MAC}]'
+              history: 30d
+              units: B
+              preprocessing:
+                - type: JSONPATH
+                  parameters:
+                    - '$.data.devices[?(@.mac=="{#UNIFI.MAC}")].rx_bytes.first()'
+              master_item:
+                key: unifi.ucg.raw
+            - uuid: cff82cf865aa48eea2f962357e80db5b
+              name: 'AP {#UNIFI.NAME}: satisfaction'
+              type: DEPENDENT
+              key: 'unifi.ap.satisfaction[{#UNIFI.MAC}]'
+              history: 30d
+              value_type: FLOAT
+              units: '%'
+              preprocessing:
+                - type: JSONPATH
+                  parameters:
+                    - '$.data.devices[?(@.mac=="{#UNIFI.MAC}")].satisfaction.first()'
+              master_item:
+                key: unifi.ucg.raw
+              trigger_prototypes:
+                - uuid: c2fdbdd2be304d7f9dce786f3bfc4a77
+                  expression: 'min(/Template Net Ubiquiti UniFi UCG/unifi.ap.satisfaction[{#UNIFI.MAC}],10m)<{$UNIFI.AP.SAT.MIN}'
+                  name: 'AP {#UNIFI.NAME}: low WiFi satisfaction'
+                  priority: AVERAGE
+            - uuid: ac6a9a6740ea4426a42eac2d1bac7f66
+              name: 'AP {#UNIFI.NAME}: TX bytes'
+              type: DEPENDENT
+              key: 'unifi.ap.tx_bytes[{#UNIFI.MAC}]'
+              history: 30d
+              units: B
+              preprocessing:
+                - type: JSONPATH
+                  parameters:
+                    - '$.data.devices[?(@.mac=="{#UNIFI.MAC}")].tx_bytes.first()'
+              master_item:
+                key: unifi.ucg.raw
+          master_item:
+            key: unifi.ucg.raw
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.lld.aps
+        - uuid: 4ef8d0e32015453caac0ab3e8409bc1c
+          name: 'UniFi device discovery'
+          type: DEPENDENT
+          key: unifi.devices.discovery
+          item_prototypes:
+            - uuid: 1b3ea202b5ca43af9d67ba2a723fd0bd
+              name: 'Device {#UNIFI.NAME}: CPU'
+              type: DEPENDENT
+              key: 'unifi.device.cpu[{#UNIFI.MAC}]'
+              history: 30d
+              value_type: FLOAT
+              units: '%'
+              preprocessing:
+                - type: JSONPATH
+                  parameters:
+                    - '$.data.devices[?(@.mac=="{#UNIFI.MAC}")]["system-stats"].cpu.first()'
+              master_item:
+                key: unifi.ucg.raw
+              trigger_prototypes:
+                - uuid: 263e4f74e25846d6b979abf0db766c63
+                  expression: 'min(/Template Net Ubiquiti UniFi UCG/unifi.device.cpu[{#UNIFI.MAC}],5m)>{$UNIFI.CPU.WARN}'
+                  name: 'Device {#UNIFI.NAME}: high CPU'
+                  priority: WARNING
+            - uuid: eb85be1cba9f407698c08b6ca1e9ec05
+              name: 'Device {#UNIFI.NAME}: IP'
+              type: DEPENDENT
+              key: 'unifi.device.ip[{#UNIFI.MAC}]'
+              history: 30d
+              value_type: CHAR
+              preprocessing:
+                - type: JSONPATH
+                  parameters:
+                    - '$.data.devices[?(@.mac=="{#UNIFI.MAC}")].ip.first()'
+              master_item:
+                key: unifi.ucg.raw
+            - uuid: e5a7c24fdf334bb589d216652457993f
+              name: 'Device {#UNIFI.NAME}: memory'
+              type: DEPENDENT
+              key: 'unifi.device.mem[{#UNIFI.MAC}]'
+              history: 30d
+              value_type: FLOAT
+              units: '%'
+              preprocessing:
+                - type: JSONPATH
+                  parameters:
+                    - '$.data.devices[?(@.mac=="{#UNIFI.MAC}")]["system-stats"].mem.first()'
+              master_item:
+                key: unifi.ucg.raw
+              trigger_prototypes:
+                - uuid: 27af404d21fd4a048cca98388a872423
+                  expression: 'min(/Template Net Ubiquiti UniFi UCG/unifi.device.mem[{#UNIFI.MAC}],5m)>{$UNIFI.MEM.WARN}'
+                  name: 'Device {#UNIFI.NAME}: high memory'
+                  priority: WARNING
+            - uuid: d33ee769daec478781b07056f3208de3
+              name: 'Device {#UNIFI.NAME}: state'
+              type: DEPENDENT
+              key: 'unifi.device.state[{#UNIFI.MAC}]'
+              history: 30d
+              preprocessing:
+                - type: JSONPATH
+                  parameters:
+                    - '$.data.devices[?(@.mac=="{#UNIFI.MAC}")].state.first()'
+              master_item:
+                key: unifi.ucg.raw
+              trigger_prototypes:
+                - uuid: f4fd287968d24f2482a55e88629bacf1
+                  expression: 'last(/Template Net Ubiquiti UniFi UCG/unifi.device.state[{#UNIFI.MAC}])<>1'
+                  name: 'Device {#UNIFI.NAME} is not connected/adopted'
+                  priority: HIGH
+            - uuid: 6b579571c2054ae6a3cedfa641b856a6
+              name: 'Device {#UNIFI.NAME}: upgrade available'
+              type: DEPENDENT
+              key: 'unifi.device.upgrade[{#UNIFI.MAC}]'
+              history: 30d
+              value_type: CHAR
+              preprocessing:
+                - type: JSONPATH
+                  parameters:
+                    - '$.data.devices[?(@.mac=="{#UNIFI.MAC}")].upgradable.first()'
+              master_item:
+                key: unifi.ucg.raw
+              trigger_prototypes:
+                - uuid: 87383038ead6411eb3147b081e291b20
+                  expression: 'find(/Template Net Ubiquiti UniFi UCG/unifi.device.upgrade[{#UNIFI.MAC}],,"like","true")=1'
+                  name: 'Device {#UNIFI.NAME} has firmware upgrade available'
+                  priority: INFO
+            - uuid: 31e1a42d36074fc8aed687795370843a
+              name: 'Device {#UNIFI.NAME}: uptime'
+              type: DEPENDENT
+              key: 'unifi.device.uptime[{#UNIFI.MAC}]'
+              history: 30d
+              units: s
+              preprocessing:
+                - type: JSONPATH
+                  parameters:
+                    - '$.data.devices[?(@.mac=="{#UNIFI.MAC}")].uptime.first()'
+              master_item:
+                key: unifi.ucg.raw
+            - uuid: 96e4dd3f21c544ed9810068d54d5bb9e
+              name: 'Device {#UNIFI.NAME}: firmware'
+              type: DEPENDENT
+              key: 'unifi.device.version[{#UNIFI.MAC}]'
+              history: 30d
+              value_type: CHAR
+              preprocessing:
+                - type: JSONPATH
+                  parameters:
+                    - '$.data.devices[?(@.mac=="{#UNIFI.MAC}")].version.first()'
+              master_item:
+                key: unifi.ucg.raw
+          master_item:
+            key: unifi.ucg.raw
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.lld.devices
+        - uuid: 9edb03c2ac3c4a22a974ce03608cacfd
+          name: 'UniFi gateway discovery'
+          type: DEPENDENT
+          key: unifi.gateways.discovery
+          item_prototypes:
+            - uuid: 4d09c7d928e94fcdbd570ac1b99a2989
+              name: 'Gateway {#UNIFI.NAME}: CPU'
+              type: DEPENDENT
+              key: 'unifi.gateway.cpu.lld[{#UNIFI.MAC}]'
+              history: 30d
+              value_type: FLOAT
+              units: '%'
+              preprocessing:
+                - type: JSONPATH
+                  parameters:
+                    - '$.data.devices[?(@.mac=="{#UNIFI.MAC}")]["system-stats"].cpu.first()'
+              master_item:
+                key: unifi.ucg.raw
+            - uuid: 57350ec65f084ec5aa7c54309357665d
+              name: 'Gateway {#UNIFI.NAME}: memory'
+              type: DEPENDENT
+              key: 'unifi.gateway.mem.lld[{#UNIFI.MAC}]'
+              history: 30d
+              value_type: FLOAT
+              units: '%'
+              preprocessing:
+                - type: JSONPATH
+                  parameters:
+                    - '$.data.devices[?(@.mac=="{#UNIFI.MAC}")]["system-stats"].mem.first()'
+              master_item:
+                key: unifi.ucg.raw
+            - uuid: 2a3131e63ba84aa881a51e5ce802c124
+              name: 'Gateway {#UNIFI.NAME}: uptime'
+              type: DEPENDENT
+              key: 'unifi.gateway.uptime.lld[{#UNIFI.MAC}]'
+              history: 30d
+              units: s
+              preprocessing:
+                - type: JSONPATH
+                  parameters:
+                    - '$.data.devices[?(@.mac=="{#UNIFI.MAC}")].uptime.first()'
+              master_item:
+                key: unifi.ucg.raw
+          master_item:
+            key: unifi.ucg.raw
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.lld.gateways
+        - uuid: 0d8e8923c0a345e6ab907fd234f1c957
+          name: 'UniFi WLAN discovery'
+          type: DEPENDENT
+          key: unifi.wlans.discovery
+          item_prototypes:
+            - uuid: 1cab47784a7948429a3b30654b59a203
+              name: 'WLAN {#UNIFI.SSID}: enabled'
+              type: DEPENDENT
+              key: 'unifi.wlan.enabled[{#UNIFI.WLANID}]'
+              history: 30d
+              value_type: CHAR
+              preprocessing:
+                - type: JSONPATH
+                  parameters:
+                    - '$.data.wlanconf[?(@._id=="{#UNIFI.WLANID}")].enabled.first()'
+              master_item:
+                key: unifi.ucg.raw
+            - uuid: 5f1c0f760503441d8ff02dfaf64fc0d7
+              name: 'WLAN {#UNIFI.SSID}: security'
+              type: DEPENDENT
+              key: 'unifi.wlan.security[{#UNIFI.WLANID}]'
+              history: 30d
+              value_type: CHAR
+              preprocessing:
+                - type: JSONPATH
+                  parameters:
+                    - '$.data.wlanconf[?(@._id=="{#UNIFI.WLANID}")].security.first()'
+              master_item:
+                key: unifi.ucg.raw
+          master_item:
+            key: unifi.ucg.raw
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.lld.wlans
+      tags:
+        - tag: class
+          value: network
+        - tag: scope
+          value: enterprise
+        - tag: target
+          value: unifi
+      macros:
+        - macro: '{$UNIFI.ALARMS.MAX}'
+          value: '0'
+          description: 'Allowed open alarms.'
+        - macro: '{$UNIFI.AP.CLIENTS.MAX}'
+          value: '80'
+          description: 'Warning client count per AP.'
+        - macro: '{$UNIFI.AP.SAT.MIN}'
+          value: '70'
+          description: 'Minimum AP satisfaction percent.'
+        - macro: '{$UNIFI.CPU.WARN}'
+          value: '85'
+          description: 'CPU warning threshold.'
+        - macro: '{$UNIFI.HTTP_PROXY}'
+          description: 'Optional proxy for Zabbix HttpRequest.'
+        - macro: '{$UNIFI.INTERVAL}'
+          value: 1m
+          description: 'Master polling interval.'
+        - macro: '{$UNIFI.MEM.WARN}'
+          value: '85'
+          description: 'Memory warning threshold.'
+        - macro: '{$UNIFI.NODATA}'
+          value: 5m
+          description: 'No data window.'
+        - macro: '{$UNIFI.PASSWORD}'
+          type: SECRET_TEXT
+          description: 'Password for UniFi read-only user.'
+        - macro: '{$UNIFI.RADIO.CU.WARN}'
+          value: '80'
+          description: 'Radio channel utilization warning.'
+        - macro: '{$UNIFI.ROGUEAP.MAX}'
+          value: '0'
+          description: 'Allowed rogue/neighbor AP count.'
+        - macro: '{$UNIFI.SITE}'
+          value: default
+          description: 'UniFi Network site name.'
+        - macro: '{$UNIFI.TIMEOUT}'
+          value: 25s
+          description: 'JavaScript Script item timeout.'
+        - macro: '{$UNIFI.URL}'
+          value: 'https://192.168.1.1'
+          description: 'Base URL of UniFi OS console / UCG-Fiber.'
+        - macro: '{$UNIFI.USER}'
+          value: zabbix-readonly
+          description: 'Read-only local UniFi OS user.'
+        - macro: '{$UNIFI.WAN.LATENCY.WARN}'
+          value: '80'
+          description: 'WAN latency warning in ms.'
